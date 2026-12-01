@@ -1,0 +1,7 @@
+streamlit
+openai
+pandas
+numpy
+scikit-learn
+matplotlib
+google-genai
