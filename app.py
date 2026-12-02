@@ -368,7 +368,7 @@ def card_html(r):
     flags = "".join(f"<li>⚠️ {e(f)}</li>" for f in r["flags"])
     loc = e(r["location"])[:180]
     return f"""
-<div style="border:1px solid #ddd;border-radius:12px;padding:16px;margin:8px 0;background:white;color:#222">
+<div style="border:1px solid #DCE5D2;border-radius:14px;padding:18px;margin:10px 0;background:white;color:#24332A;box-shadow:0 2px 8px rgba(63,125,78,.08)">
   <div style="display:flex;justify-content:space-between;align-items:center">
     <span style="font-size:19px;font-weight:700">{e(r['name'])}</span>
     <span style="background:{STATUS_COLOR.get(r['status'], '#777')};color:white;padding:3px 10px;border-radius:10px;font-size:12px">{e(r['status'])}</span>
