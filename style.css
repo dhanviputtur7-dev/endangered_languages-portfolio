@@ -115,6 +115,17 @@ button[kind="primaryFormSubmit"]:hover { background: var(--wasabi) !important; }
 .sp-btn.primary { background: var(--orange); }
 .sp-btn:hover { background: var(--wasabi); }
 
+/* Sapling grows: the stem draws up, then the speech-bubble leaves pop in from the bottom.
+   Plays when the page loads, and again on the small logo each time new results appear. */
+@media (prefers-reduced-motion: no-preference) {
+  .sp-logo .stem { stroke-dasharray: 60; animation: sp-draw .5s ease-out both; }
+  .sp-logo .lf { transform-box: fill-box; transform-origin: center; animation: sp-pop .4s cubic-bezier(.3, 1.6, .5, 1) both; }
+  .sp-logo .l1 { animation-delay: .35s; } .sp-logo .l2 { animation-delay: .5s; }
+  .sp-logo .l3 { animation-delay: .65s; } .sp-logo .l4 { animation-delay: .8s; }
+}
+@keyframes sp-draw { from { stroke-dashoffset: 60; } }
+@keyframes sp-pop { from { transform: scale(0); opacity: 0; } }
+
 /* Closing nudge */
 .sp-cta { background: var(--ink); color: #fff; border-radius: var(--radius); padding: 20px 24px; font-size: 16px;
   line-height: 1.5; margin: 24px 0 8px; }

@@ -30,17 +30,17 @@ CONF_COLOR = {"high": "#5E7A3A", "medium": "#FF5C34", "low": "#351E28"}
 EXAMPLES = ["I speak…", "I'm travelling to…", "My grandparents were from…"]
 
 # Logo: a speech bubble with a sapling growing out of it
-LOGO = """<svg width="84" height="92" viewBox="0 0 64 70" aria-label="Sapling logo">
+LOGO = """<svg class="sp-logo" width="84" height="92" viewBox="0 0 64 70" aria-label="Sapling logo">
   <path d="M19 67 Q32 59 45 67 Z" fill="#351E28"/>
-  <path d="M32 64 C32 51 31 38 32 17" stroke="#4F6B33" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-  <g fill="#8FA35A"><ellipse cx="46" cy="48" rx="11" ry="7.5"/><path d="M38 51 L44 54.5 L33.5 60.5 Z"/></g>
-  <g fill="#4F6B33"><ellipse cx="18" cy="34" rx="11" ry="7.5"/><path d="M20 39.5 L26 37 L31 45.5 Z"/></g>
-  <g fill="#FF5C34"><ellipse cx="45" cy="21" rx="10.5" ry="7.2"/><path d="M37.5 24 L43 27 L33 31 Z"/>
+  <path class="stem" d="M32 64 C32 51 31 38 32 17" stroke="#4F6B33" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+  <g class="lf l1" fill="#8FA35A"><ellipse cx="46" cy="48" rx="11" ry="7.5"/><path d="M38 51 L44 54.5 L33.5 60.5 Z"/></g>
+  <g class="lf l2" fill="#4F6B33"><ellipse cx="18" cy="34" rx="11" ry="7.5"/><path d="M20 39.5 L26 37 L31 45.5 Z"/></g>
+  <g class="lf l3" fill="#FF5C34"><ellipse cx="45" cy="21" rx="10.5" ry="7.2"/><path d="M37.5 24 L43 27 L33 31 Z"/>
      <circle cx="40.5" cy="21" r="1.7" fill="#FFFFFF"/><circle cx="45" cy="21" r="1.7" fill="#FFFFFF"/>
      <circle cx="49.5" cy="21" r="1.7" fill="#FFFFFF"/></g>
-  <g fill="#C9D63A"><ellipse cx="23" cy="8.5" rx="7" ry="5"/><path d="M24.5 12.5 L28.5 11 L32 17 Z"/></g>
+  <g class="lf l4" fill="#C9D63A"><ellipse cx="23" cy="8.5" rx="7" ry="5"/><path d="M24.5 12.5 L28.5 11 L32 17 Z"/></g>
 </svg>"""
-LOGO_SMALL = LOGO.replace('width="84" height="92"', 'width="34" height="37" class="sp-mini"')
+LOGO_SMALL = LOGO.replace('class="sp-logo" width="84" height="92"', 'class="sp-logo sp-mini" width="34" height="37"')
 
 # ---------------------------------------------------------------- sidebar / key
 with st.sidebar:
