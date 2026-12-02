@@ -40,6 +40,7 @@ LOGO = """<svg width="84" height="92" viewBox="0 0 64 70" aria-label="Sapling lo
      <circle cx="49.5" cy="21" r="1.7" fill="#FFFFFF"/></g>
   <g fill="#C9D63A"><ellipse cx="23" cy="8.5" rx="7" ry="5"/><path d="M24.5 12.5 L28.5 11 L32 17 Z"/></g>
 </svg>"""
+LOGO_SMALL = LOGO.replace('width="84" height="92"', 'width="34" height="37" class="sp-mini"')
 
 # ---------------------------------------------------------------- sidebar / key
 with st.sidebar:
@@ -412,12 +413,13 @@ def speakers_text(r):
 
 def card_top(r):
     e = lambda x: html.escape(str(x))
-    countries = [c.strip() for c in str(r["countries"]).split(",") if c.strip()]
-    where = ", ".join(countries[:2]) + (f" +{len(countries) - 2}" if len(countries) > 2 else "")
+    # short country names ("Bolivia (Plurinational State of)" -> "Bolivia") so the line doesn't wrap
+    countries = [re.sub(r"\s*\(.*?\)", "", c).strip() for c in str(r["countries"]).split(",") if c.strip()]
+    where = ", ".join(countries[:2]) + (f" +{len(countries) - 2} more" if len(countries) > 2 else "")
     color = STATUS_COLOR.get(r["status"], "#888")
     spk = speakers_text(r)
     spk = f'<div class="spk">👥 {e(spk)}</div>' if spk else ""
-    return f"""<div class="sp-card">
+    return f"""<div class="sp-card sp-top">
   <span class="pill" style="background:{color};color:{STATUS_TEXT.get(r['status'], '#351E28')}">{e(r['status'])}</span>
   <div class="name">{e(r['name'])}</div>
   <div class="where">📍 {e(where)}</div>{spk}
@@ -473,7 +475,7 @@ def details_html(r):
   Family: <b>{e(r['family'])}</b> · {e(r['confidence'])} confidence {heads}</div>
   <h5>Similar languages to explore</h5>{nearby}
   <div class="sp-ctas"><a class="sp-btn primary" href="{learn}" target="_blank">👋 Learn to say hello</a>
-  <a class="sp-btn" href="{glotto}" target="_blank">✓ Check the facts</a></div>
+  <a class="sp-btn" href="{glotto}" target="_blank">🌳 See its family tree</a></div>
 </div>"""
 
 
@@ -557,7 +559,7 @@ with tab_search:
             about_html = (f"languages to explore, connected to {html.escape(str(p['target']))}" if p.get("target")
                           else f"languages to explore in {html.escape(str(p['country']))}" if p.get("country")
                           else "languages to explore")
-            st.markdown(f'<div class="sp-h2">{len(res["results"])} {about_html}</div>'
+            st.markdown(f'<div class="sp-h2">{LOGO_SMALL}<span>{len(res["results"])} {about_html}</span></div>'
                         '<div class="sp-sub">Each one still has speakers today. Open <b>More details</b> to see '
                         'how it connects to you and how to start learning.</div>', unsafe_allow_html=True)
             results = res["results"]

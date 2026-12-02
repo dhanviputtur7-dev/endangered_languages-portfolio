@@ -63,8 +63,10 @@ button[kind="primaryFormSubmit"], .stFormSubmitButton > button { border-radius: 
 button[kind="primaryFormSubmit"]:hover { background: var(--wasabi) !important; }
 
 /* 4 · Results headings */
-.sp-h2 { font-family: var(--serif) !important; font-weight: 700; font-size: 28px; letter-spacing: -.4px; color: var(--ink); margin: 8px 0 4px; }
-.sp-sub { font-size: 15px; color: var(--muted); margin-bottom: 24px; }
+.sp-h2 { font-family: var(--serif) !important; font-weight: 700; font-size: 28px; letter-spacing: -.4px; color: var(--ink);
+  margin: 8px 0 6px; display: flex; align-items: center; gap: 12px; }
+.sp-h2 .sp-mini { flex: none; }
+.sp-sub { font-size: 15px; color: var(--muted); margin-bottom: 32px; padding-left: 46px; }
 
 /* 5 · Square tiles */
 [class*="st-key-tile-"], [data-testid="stVerticalBlockBorderWrapper"]:has(.sp-card) {
@@ -72,18 +74,24 @@ button[kind="primaryFormSubmit"]:hover { background: var(--wasabi) !important; }
   box-shadow: var(--shadow); padding: 20px 20px 16px; margin-bottom: 16px; overflow: hidden;
 }
 .sp-card { display: flex; flex-direction: column; gap: 6px; }
+.sp-card.sp-top { min-height: 168px; gap: 4px; padding-bottom: 4px; }
 .sp-card .spk { font-size: 14px; color: var(--muted); }
 .sp-card .pill { align-self: flex-start; }
-.sp-card .name { font-family: var(--serif) !important; font-weight: 700; font-size: 24px; letter-spacing: -.3px; line-height: 1.15; color: var(--ink); margin-top: 10px; }
+.sp-card .name { font-family: var(--serif) !important; font-weight: 700; font-size: 24px; letter-spacing: -.3px; line-height: 1.2; color: var(--ink); margin-top: 14px; margin-bottom: 4px; }
 .sp-card .where { font-size: 15px; font-weight: 500; color: var(--body); }
-.sp-card .guess { margin-top: 0; background: var(--wasabi-soft); border-radius: 14px; padding: 12px 14px; }
+.sp-card .guess { margin-top: 4px; background: var(--wasabi-soft); border-radius: 14px; padding: 12px 14px; }
 .sp-card .g-label { font-size: 11px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; color: var(--ink); }
-.sp-card .g-val { font-family: var(--sans); font-weight: 700; font-size: 19px; color: var(--ink); margin: 2px 0; }
+.sp-card .g-val { font-family: var(--sans); font-weight: 700; font-size: 20px; color: var(--ink); margin: 4px 0 6px; }
 .sp-card .g-val.muted { color: var(--muted); font-family: var(--sans); font-weight: 500; font-size: 15px; }
 .sp-card .g-conf { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .sp-card .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
 .sp-card .heads { color: #B3330F; font-weight: 600; }
 .pill { color: var(--ink); padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+
+/* gaps between the blocks inside a tile (Streamlit can collapse them) */
+[class*="st-key-tile-"] [data-testid="stVerticalBlock"] { gap: 14px; }
+[class*="st-key-tile-"] [data-testid="stPopover"], [class*="st-key-tile-"] [data-testid="stExpander"] { margin-top: 6px; }
+[class*="st-key-tile-"] .stPlotlyChart { margin: 2px 0; }
 
 /* "More details" button on each tile */
 [data-testid="stPopover"] button, [data-testid="stExpander"] summary {
