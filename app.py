@@ -554,17 +554,17 @@ with tab_search:
                        "Try a country name, a different language, or set the filter in Options back to All.")
         else:
             p = res["plan"]
-            about_html = (f"voices connected to {html.escape(str(p['target']))}, waiting to be heard" if p.get("target")
-                          else f"voices from {html.escape(str(p['country']))}, waiting to be heard" if p.get("country")
-                          else "voices waiting to be heard")
-            st.markdown(f'<div class="sp-h2">🌱 {len(res["results"])} {about_html}</div>'
-                        '<div class="sp-sub">Each one still has speakers, and every new learner helps keep it alive. '
-                        'Open <b>More details</b> to see why it fits you and how to start.</div>', unsafe_allow_html=True)
+            about_html = (f"languages to explore, connected to {html.escape(str(p['target']))}" if p.get("target")
+                          else f"languages to explore in {html.escape(str(p['country']))}" if p.get("country")
+                          else "languages to explore")
+            st.markdown(f'<div class="sp-h2">{len(res["results"])} {about_html}</div>'
+                        '<div class="sp-sub">Each one still has speakers today. Open <b>More details</b> to see '
+                        'how it connects to you and how to start learning.</div>', unsafe_allow_html=True)
             results = res["results"]
             for start in range(0, len(results), 3):            # rows of 3 square tiles
                 cols = st.columns(3, gap="medium")
                 for col, r in zip(cols, results[start:start + 3]):
-                    with col, st.container(border=True):
+                    with col, st.container(border=True, key=f"tile-{r['ID']}"):
                         st.markdown(card_top(r), unsafe_allow_html=True)
                         fig = mini_map(r)
                         if fig is not None:

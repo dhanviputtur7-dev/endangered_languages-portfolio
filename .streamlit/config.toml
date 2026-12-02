@@ -5,7 +5,7 @@ backgroundColor = "#FAF7F0"
 secondaryBackgroundColor = "#EEF3E6"
 textColor = "#24332A"
 font = "sans serif"
-headingFont = "serif"
+headingFont = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
 baseRadius = "12px"
 
 [client]
