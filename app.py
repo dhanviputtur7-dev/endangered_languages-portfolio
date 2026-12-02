@@ -15,7 +15,7 @@ from sklearn.cluster import KMeans
 from sklearn.decomposition import PCA
 from sklearn.metrics import silhouette_score
 
-st.set_page_config(page_title="Language Bridge", page_icon="🌍", layout="wide")
+st.set_page_config(page_title="Sapling", page_icon="🌱", layout="wide")
 
 # Gemini models to try, in order (the first one that exists on this key is used)
 CHAT_MODELS = ["gemini-2.5-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash-lite"]
@@ -44,7 +44,8 @@ with st.sidebar:
                + (f" ({SAMPLE}-row sample). " if SAMPLE else " (all non-extinct languages). ")
                + "Purple boxes are AI estimates; verify them on Glottolog.")
 
-st.title("🌍 Language Bridge")
+st.title("🌱 Sapling")
+st.caption("Grow a connection to an endangered language")
 st.write("Find **endangered languages** connected to a language you speak or a place you care about. "
          "Every result shows dataset facts plus an **AI estimate** you can check.")
 
