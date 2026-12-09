@@ -1,7 +1,7 @@
 streamlit
-openai
+google-genai
 pandas
 numpy
 scikit-learn
 matplotlib
-google-genai
+plotly

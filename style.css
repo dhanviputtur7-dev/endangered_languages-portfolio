@@ -126,6 +126,26 @@ button[kind="primaryFormSubmit"]:hover { background: var(--wasabi) !important; }
 @keyframes sp-draw { from { stroke-dashoffset: 60; } }
 @keyframes sp-pop { from { transform: scale(0); opacity: 0; } }
 
+/* Loading: the sapling grows one speech-bubble leaf per agent step */
+.sp-loader { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 32px 0 40px; }
+.sp-loader .lf.off { opacity: .14; }
+.sp-loader .sp-load-msg { font-size: 19px; font-weight: 600; color: var(--ink); margin-top: 14px; }
+.sp-loader .sp-load-step { font-size: 13px; color: var(--muted); margin-top: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .sp-loader .lf.new { transform-box: fill-box; transform-origin: center; animation: sp-pop .5s cubic-bezier(.3, 1.6, .5, 1) both; }
+  .sp-loader .sp-grow { animation: sp-sway 2.4s ease-in-out infinite alternate; transform-origin: 50% 95%; }
+}
+@keyframes sp-sway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+
+/* Tile call to action: always visible, not hidden in the details */
+.sp-btn.sp-tile-cta { display: block; text-align: center; padding: 10px 16px; margin-top: 2px; }
+.sp-btn.sp-tree { font-size: 14px; padding: 6px 14px; margin: 4px 0 6px; }
+
+/* "More details" opens inside the tile instead of floating over other cards */
+[class*="st-key-tile-"] [data-testid="stExpander"] details { background: var(--sage-soft); border-radius: 16px; }
+[class*="st-key-tile-"] [data-testid="stExpander"] summary { justify-content: center; }
+[class*="st-key-tile-"] [data-testid="stExpanderDetails"] { padding: 4px 16px 16px; }
+
 /* Closing nudge */
 .sp-cta { background: var(--ink); color: #fff; border-radius: var(--radius); padding: 20px 24px; font-size: 16px;
   line-height: 1.5; margin: 24px 0 8px; }

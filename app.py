@@ -54,7 +54,8 @@ with st.sidebar:
         help="Leave blank to use demo mode. Kept only in this browser session, never saved.")
     status_filter = st.selectbox("Only show languages that are…", ["All", "Vulnerable", "Definitely endangered",
                                                          "Severely endangered", "Critically endangered"])
-    show_trace = st.checkbox("Show how Sapling finds results", value=True)
+    show_trace = st.checkbox("Show how Sapling found results", value=True,
+                             help="Adds a small, closed panel under the results that explains the agent's steps.")
     st.divider()
     st.caption("Data: Endangered Languages Project"
                + (f" ({SAMPLE}-row sample). " if SAMPLE else " (all non-extinct languages). ")
@@ -469,14 +470,43 @@ def details_html(r):
     spk = speakers_text(r)
     spk = f"<br>👥 {e(spk.capitalize())} (Endangered Languages Project)" if spk else ""
     return f"""<div class="sp-detail">
+  <a class="sp-btn sp-tree" href="{glotto}" target="_blank">🌳 See its family tree</a>
   <h5>Why you might love this one</h5>{e(r['explanation'])}
   <h5>Where it's spoken</h5>{e(r['countries'])}: {e(r['location'])}{spk}
   <div class="ai"><h5>AI guess · language family</h5>Closest widely spoken relative: <b>{e(r['relative'])}</b><br>
   Family: <b>{e(r['family'])}</b> · {e(r['confidence'])} confidence {heads}</div>
   <h5>Similar languages to explore</h5>{nearby}
-  <div class="sp-ctas"><a class="sp-btn primary" href="{learn}" target="_blank">👋 Learn to say hello</a>
-  <a class="sp-btn" href="{glotto}" target="_blank">🌳 See its family tree</a></div>
 </div>"""
+
+
+LOAD_STEPS = ["Reading what you wrote…",
+              "Searching 1,728 endangered languages…",
+              "Picking a varied mix for you…",
+              "Double-checking the AI's guesses…",
+              "Writing why each one fits you…"]
+
+
+def plant_loader(step):
+    """The sapling grows one speech-bubble leaf per step while results load (step 0 = stem only)."""
+    svg = LOGO.replace('class="sp-logo" width="84" height="92"', 'class="sp-grow" width="128" height="140"')
+    for i in range(1, 5):
+        state = "on" if i < step else ("on new" if i == step else "off")
+        svg = svg.replace(f'class="lf l{i}"', f'class="lf l{i} {state}"')
+    return (f'<div class="sp-loader">{svg}<div class="sp-load-msg">{LOAD_STEPS[step]}</div>'
+            f'<div class="sp-load-step">Step {step + 1} of 5</div></div>')
+
+
+def trace_md(t):
+    """Plain-language version of what the agent did, for the optional 'How Sapling found these' panel."""
+    p = t["plan"]
+    asked = (f"a language you speak (**{p['target']}**)" if p.get("intent") == "related_language"
+             else f"a place (**{p.get('country') or 'unnamed'}**)" if p.get("intent") == "place" else "something unclear")
+    return "\n".join([
+        f"1. **Understood your request** as {asked}" + (" — routed by keyword fallback" if DEMO else " (Gemini)") + ".",
+        f"2. **Searched {N:,} languages** with vector search" + (f", filtered to {p['country']}" if p.get("country") else "") + ".",
+        f"3. **Picked a varied mix:** {t['n']} results, at most 2 from each K-Means group of similar languages.",
+        f"4. **Labeled each one twice** and compared the answers: {t['flagged']} got a double-check flag.",
+        "5. **Explained** how each one connects to you, using only the dataset facts."])
 
 
 def map_figure(highlight_ids=()):
@@ -515,36 +545,34 @@ with tab_search:
         if not user_text.strip():
             st.warning("✏️ Type a language you speak or a place you care about to get started.")
         else:
+            loader = st.empty()                      # the growing sapling is the progress indicator
             try:
-                with st.status("Finding your languages…", expanded=show_trace) as status:
-                    st.write("**1 · Understanding your request** (language, place, or unclear?)")
-                    plan = route(user_text)
-                    st.json(plan)
-                    if plan["intent"] in {"unclear", "off_topic"}:
-                        status.update(label="I need a bit more detail", state="error")
-                        st.session_state.result = {"state": "clarify", "plan": plan}
-                    else:
-                        st.write(f"**2 · Searching {N:,} endangered languages** "
-                                 + (f"(filtered to {plan['country']})" if plan.get("country") else "") + "…")
-                        hits = retrieve(user_text, plan)
-                        st.write(f"**3 · Picking a varied mix:** {len(hits)} results, at most 2 from each "
-                                 "group of similar languages (K-Means clusters)")
-                        rows = [r.to_dict() for _, r in hits.iterrows()]
-                        st.write("**4 · Adding AI guesses and double-checking them** (asked twice, then compared)")
-                        labs = label_all(rows, plan.get("target"))
-                        st.write("**5 · Explaining how each one connects to you**")
-                        expl = explain_all(rows, labs, user_text) if rows else {}
-                        results = []
-                        for row in rows:
-                            rid = int(row["ID"])
-                            nearby = languages[(languages.cluster == row["cluster"]) &
-                                               (languages.ID != row["ID"])].name.head(3).tolist()
-                            results.append({**row, **labs[rid], "explanation": expl[rid], "nearby": nearby})
-                        state = "ok" if results else "no_results"
-                        st.session_state.result = {"state": state, "plan": plan, "results": results}
-                        status.update(label="Your languages are ready 🌱" if results else "No reliable matches",
-                                      state="complete" if results else "error", expanded=False)
+                loader.markdown(plant_loader(0), unsafe_allow_html=True)
+                plan = route(user_text)
+                if plan["intent"] in {"unclear", "off_topic"}:
+                    st.session_state.result = {"state": "clarify", "plan": plan}
+                else:
+                    loader.markdown(plant_loader(1), unsafe_allow_html=True)
+                    hits = retrieve(user_text, plan)
+                    loader.markdown(plant_loader(2), unsafe_allow_html=True)
+                    rows = [r.to_dict() for _, r in hits.iterrows()]
+                    loader.markdown(plant_loader(3), unsafe_allow_html=True)
+                    labs = label_all(rows, plan.get("target"))
+                    loader.markdown(plant_loader(4), unsafe_allow_html=True)
+                    expl = explain_all(rows, labs, user_text) if rows else {}
+                    results = []
+                    for row in rows:
+                        rid = int(row["ID"])
+                        nearby = languages[(languages.cluster == row["cluster"]) &
+                                           (languages.ID != row["ID"])].name.head(3).tolist()
+                        results.append({**row, **labs[rid], "explanation": expl[rid], "nearby": nearby})
+                    state = "ok" if results else "no_results"
+                    st.session_state.result = {"state": state, "plan": plan, "results": results,
+                                               "trace": {"plan": plan, "n": len(results),
+                                                         "flagged": sum(bool(x["flags"]) for x in results)}}
+                loader.empty()
             except Exception as ex:
+                loader.empty()
                 st.error("⚠️ Something went wrong on our side. Please try again in a moment.")
 
     res = st.session_state.get("result")
@@ -560,8 +588,11 @@ with tab_search:
                           else f"languages to explore in {html.escape(str(p['country']))}" if p.get("country")
                           else "languages to explore")
             st.markdown(f'<div class="sp-h2">{LOGO_SMALL}<span>{len(res["results"])} {about_html}</span></div>'
-                        '<div class="sp-sub">Each one still has speakers today. Open <b>More details</b> to see '
-                        'how it connects to you and how to start learning.</div>', unsafe_allow_html=True)
+                        '<div class="sp-sub">Each one still has speakers today. Tap <b>Learn to say hello</b> to start, '
+                        'or <b>More details</b> to see how it connects to you.</div>', unsafe_allow_html=True)
+            if show_trace and res.get("trace"):
+                with st.expander("🔍 How Sapling found these"):
+                    st.markdown(trace_md(res["trace"]))
             results = res["results"]
             for start in range(0, len(results), 3):            # rows of 3 square tiles
                 cols = st.columns(3, gap="medium")
@@ -573,10 +604,10 @@ with tab_search:
                             st.plotly_chart(fig, use_container_width=True, config={"staticPlot": True},
                                             key=f"map-{r['ID']}")
                         st.markdown(card_guess(r), unsafe_allow_html=True)
-                        more = st.popover("More details", use_container_width=True) if hasattr(st, "popover") \
-                            else st.expander("More details")
-                        with more:
-                            st.markdown(f"#### {r['name']}")
+                        _, learn = _links(r)
+                        st.markdown(f'<a class="sp-btn primary sp-tile-cta" href="{learn}" target="_blank">'
+                                    '👋 Learn to say hello</a>', unsafe_allow_html=True)
+                        with st.expander("More details"):        # opens inside the tile, covers nothing
                             st.markdown(details_html(r), unsafe_allow_html=True)
             st.markdown('<div class="sp-cta"><b>Your first step:</b> pick the one that sparks your curiosity and '
                         'learn how to say hello. That\'s how every language gets its next speaker. 🌱</div>',

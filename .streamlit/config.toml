@@ -1,10 +1,10 @@
 [theme]
 base = "light"
-primaryColor = "#3F7D4E"
-backgroundColor = "#FAF7F0"
-secondaryBackgroundColor = "#EEF3E6"
-textColor = "#24332A"
-font = "sans serif"
+primaryColor = "#FF5C34"
+backgroundColor = "#D7EFFF"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#351E28"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
 headingFont = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
 baseRadius = "12px"
 
