@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sapling · Case study | Dhanvi Puttur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--page:#D7EFFF;--card:#FBFBF8;--ink:#351E28;--body:#4A3440;--muted:#6B5562;--line:#BFDDF2;--orange:#FF5C34;--wasabi:#E9F056;--wasabi-soft:#F7F9C9;--sage:#AEB8A0;--sage-soft:#EEF1E9;--leaf:#4F6B33}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--body);font:17px/1.6 'Inter',-apple-system,sans-serif}
+h1,h2,h3{color:var(--ink);line-height:1.15;margin:0 0 .5em;letter-spacing:-.3px}
+h2{font-size:clamp(30px,3.6vw,42px);font-weight:800}h3{font-size:21px;font-weight:700}
+p{margin:.4em 0 1em}a{color:var(--ink);text-decoration-color:var(--orange);text-decoration-thickness:2px}
+.nav{position:sticky;top:0;z-index:9;background:var(--ink);display:flex;align-items:center;justify-content:space-between;padding:14px 5vw;gap:16px;flex-wrap:wrap}
+.nav .brand{font-family:'Bagel Fat One',sans-serif;color:var(--wasabi);font-size:22px;text-decoration:none}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap}.nav nav a{color:#fff;text-decoration:none;padding:7px 12px;border-radius:999px;font-size:14px;font-weight:600}.nav nav a:hover{background:#ffffff22}
+.wrap{max-width:1080px;margin:auto;padding:0 5vw}.section{padding:72px 0}.alt{background:var(--card)}
+.hero{text-align:center;padding:72px 0 56px}.hero .word{font-family:'Bagel Fat One',sans-serif;font-size:clamp(64px,10vw,112px);color:var(--ink);line-height:1;text-shadow:5px 5px 0 var(--wasabi);margin:10px 0 14px}
+.hero .tag{font-size:21px;color:var(--body);max-width:640px;margin:0 auto 28px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:11px 22px;font-weight:700;text-decoration:none;color:var(--ink);background:#fff}
+.btn.primary{background:var(--orange)}.btn:hover{background:var(--wasabi)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:#fff;border-radius:22px;padding:24px;box-shadow:0 6px 20px #351e2810}.alt .card{background:var(--page)}
+.k{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#B3330F;margin-bottom:6px}
+.card.accent{background:var(--wasabi)}.small{font-size:14px;color:var(--muted)}
+.lead{font-size:19px;max-width:780px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}.steps li{counter-increment:s;position:relative;padding:0 0 14px 46px}.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--orange);color:var(--ink);font-weight:800;display:flex;align-items:center;justify-content:center}
+.frame{background:#fff;border-radius:22px;padding:10px;box-shadow:0 6px 20px #351e2810}.frame iframe{display:block;width:100%;height:880px;border:0;border-radius:14px}
+video{width:100%;border-radius:18px;background:#000;display:block}
+/* example tile */
+.tile{background:#fff;border-radius:22px;padding:22px;box-shadow:0 6px 20px #351e2810;max-width:330px}
+.pill{display:inline-block;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;color:var(--ink)}
+.tile .name{font-size:24px;font-weight:800;color:var(--ink);margin:12px 0 2px}.tile .meta{font-size:15px;margin:2px 0}
+.guess{background:var(--wasabi-soft);border-radius:14px;padding:12px 14px;margin:14px 0 10px}.guess .gl{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--ink)}
+.guess .gv{font-size:20px;font-weight:800;color:var(--ink)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.tbtn{display:block;text-align:center;border:2px solid var(--ink);border-radius:999px;padding:8px;font-weight:700;background:var(--orange);color:var(--ink);margin-bottom:8px}
+.tmore{display:block;text-align:center;border-radius:999px;padding:8px;background:var(--sage-soft);font-weight:600;color:var(--ink)}
+.callout{font-size:14px;border-left:3px solid var(--orange);padding:4px 0 4px 12px;margin:10px 0}
+/* diagram */
+.diagram{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:18px;align-items:stretch;margin-top:26px}
+.col{display:flex;flex-direction:column;gap:12px;justify-content:space-between}
+.box{background:#fff;border-radius:18px;padding:16px 18px}.box h3{font-size:17px;margin:0 0 4px}.box p{font-size:14.5px;margin:0;line-height:1.45}
+.box.in{background:var(--orange)}.box.ml{background:var(--wasabi)}.box.dash{background:transparent;border:2.5px dashed var(--muted)}
+.agent{background:var(--ink);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:9px}
+.agent h3{color:var(--wasabi);font-size:18px;margin-bottom:4px}.st{background:#4A2E3A;border-radius:12px;padding:10px 14px;color:#FBFBF8;font-size:14.5px;line-height:1.4}.st b{color:var(--wasabi)}
+.arrow{text-align:center;font-weight:800;color:var(--muted)}
+/* feedback */
+.fb{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:22px;overflow:hidden;box-shadow:0 6px 20px #351e2810;margin-bottom:18px}
+.fb>div{padding:20px 22px}.fb .heard{background:var(--sage-soft)}.fb .did{background:#fff}
+/* benchmark */
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;font-size:15px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid #eee}th{background:var(--sage-soft);color:var(--ink)}
+td.num{font-variant-numeric:tabular-nums;font-weight:700}
+.chart{width:100%;background:#fff;border-radius:18px;padding:10px;margin:18px 0}
+.fails li{margin:8px 0}.mono{font-family:ui-monospace,Menlo,monospace;font-size:14px;background:#fff;border-radius:12px;padding:14px 16px;overflow-x:auto;white-space:pre}
+.footer{background:var(--ink);color:#E6DCE1;padding:28px 5vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:14px}.footer a{color:var(--wasabi)}
+@media(max-width:860px){.grid2,.grid3,.grid4,.diagram,.fb{grid-template-columns:1fr}.frame iframe{height:720px}}
+@media (prefers-reduced-motion: no-preference){
+ .sp-logo .stem{stroke-dasharray:60;animation:draw .6s ease-out both}
+ .sp-logo .lf{transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}
+ .sp-logo .l1{animation-delay:.4s}.sp-logo .l2{animation-delay:.55s}.sp-logo .l3{animation-delay:.7s}.sp-logo .l4{animation-delay:.85s}}
+@keyframes draw{from{stroke-dashoffset:60}}@keyframes pop{from{transform:scale(0);opacity:0}}
+</style></head>
+<body id="top">
+<div class="nav"><a class="brand" href="#top">Sapling</a><nav>
+<a href="#what">What it is</a><a href="#try">Try it</a><a href="#video">Walkthrough</a><a href="#how">How it works</a>
+<a href="#feedback">Feedback</a><a href="#benchmark">Benchmark</a><a href="#reproduce">Code &amp; data</a><a href="index.html">← Earlier project</a></nav></div>
+
+<header class="hero"><div class="wrap">
+<svg class="sp-logo" width="96" height="105" viewBox="0 0 64 70" aria-label="Sapling logo">
+  <path d="M19 67 Q32 59 45 67 Z" fill="#351E28"/>
+  <path class="stem" d="M32 64 C32 51 31 38 32 17" stroke="#4F6B33" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+  <g class="lf l1" fill="#8FA35A"><ellipse cx="46" cy="48" rx="11" ry="7.5"/><path d="M38 51 L44 54.5 L33.5 60.5 Z"/></g>
+  <g class="lf l2" fill="#4F6B33"><ellipse cx="18" cy="34" rx="11" ry="7.5"/><path d="M20 39.5 L26 37 L31 45.5 Z"/></g>
+  <g class="lf l3" fill="#FF5C34"><ellipse cx="45" cy="21" rx="10.5" ry="7.2"/><path d="M37.5 24 L43 27 L33 31 Z"/>
+     <circle cx="40.5" cy="21" r="1.7" fill="#FFFFFF"/><circle cx="45" cy="21" r="1.7" fill="#FFFFFF"/>
+     <circle cx="49.5" cy="21" r="1.7" fill="#FFFFFF"/></g>
+  <g class="lf l4" fill="#C9D63A"><ellipse cx="23" cy="8.5" rx="7" ry="5"/><path d="M24.5 12.5 L28.5 11 L32 17 Z"/></g>
+</svg>
+<div class="word">Sapling</div>
+<p class="tag">Grow a connection to an endangered language. Tell Sapling a language you speak or a place you care about, and it finds endangered languages connected to you, plus a first step to start learning.</p>
+<div class="btns"><a class="btn primary" href="https://endangeredlanguages-sapling.streamlit.app" target="_blank" rel="noopener">Try Sapling ↗</a>
+<a class="btn" href="#video">Watch the walkthrough</a><a class="btn" href="https://github.com/dhanviputtur7-dev/endangered_languages-portfolio" target="_blank" rel="noopener">Code on GitHub ↗</a></div>
+<p class="small" style="margin-top:22px">Dhanvi Puttur · DESIGNTK 530 Final Project · December 2026</p>
+</div></header>
+
+<section class="section alt" id="what"><div class="wrap">
+<h2>Which endangered language is yours?</h2>
+<p class="lead">I grew up speaking Tulu, which is still listed as Vulnerable. There are thousands of endangered languages, and the data about them exists, but it lives in giant tables. Nothing tells a person which of them is connected to <i>them</i>, so most people never find out.</p>
+<div class="grid4" style="margin-top:26px">
+<div class="card"><div class="k">Who it's for</div><p>Heritage learners, travellers, and multilingual people curious about endangered languages.</p></div>
+<div class="card"><div class="k">Their problem</div><p>Databases list 1,700+ endangered languages, but nothing says which one connects to you.</p></div>
+<div class="card"><div class="k">When they'd use it</div><p>Planning a trip, tracing family roots, or wondering what's related to a language they speak.</p></div>
+<div class="card accent"><div class="k" style="color:var(--ink)">Success means</div><p style="color:var(--ink)">They leave with one language that fits them, and a first step: learn to say hello.</p></div>
+</div>
+<h3 style="margin-top:40px">Why it matters</h3>
+<p>A language survives when people keep learning it. Sapling's goal is small and concrete: turn curiosity ("my grandparents were from Mexico") into a specific language and a specific first action. Every new learner is one more person a language can count on.</p>
+</div></section>
+
+<section class="section" id="try"><div class="wrap">
+<h2>Try it</h2>
+<div class="grid2" style="align-items:start">
+<div>
+<h3>How to use Sapling</h3>
+<ol class="steps">
+<li><b>Open the app</b> with the button below. If it says it's asleep, click "wake up" and give it about 30 seconds.</li>
+<li><b>Type a sentence</b> about a language you speak or a place you care about, or tap a starter like "I'm travelling to…" and finish it.</li>
+<li><b>Watch the sapling grow</b> one leaf per step while Sapling works.</li>
+<li><b>Browse the tiles.</b> White parts are facts from the dataset, the yellow box is the AI's guess with a confidence level.</li>
+<li><b>Tap "Learn to say hello"</b> on the one that sparks your curiosity, or "More details" to see why it fits you.</li>
+</ol>
+<a class="btn primary" href="https://endangeredlanguages-sapling.streamlit.app" target="_blank" rel="noopener">Open Sapling ↗</a>
+</div>
+<div>
+<h3>An example interaction</h3>
+<p class="small">Input: <b>"I'm travelling to Italy"</b>. Sapling reads it as a place, searches 1,728 languages, and returns five. One of them:</p>
+<div class="tile">
+<span class="pill" style="background:var(--wasabi)">Definitely endangered</span>
+<div class="name">Sassarese</div>
+<div class="meta">📍 Italy</div><div class="meta small">👥 about 120,000 speakers</div>
+<div class="guess"><div class="gl">AI GUESS · CLOSEST LANGUAGE</div><div class="gv">Italian</div><div class="small"><span class="dot" style="background:#5E7A3A"></span>High confidence</div></div>
+<span class="tbtn">👋 Learn to say hello</span><span class="tmore">More details ⌄</span>
+</div>
+<p class="callout">Another result, <b>Gardiol</b>, is spoken in Italy, but the AI guesses its closest relative is <b>French</b>, which fits its Alpine Provençal (Occitan) roots. Sapling flags it ("not clearly related to Italian") so the user knows to check.</p>
+</div></div>
+<div class="frame" style="margin-top:34px"><iframe src="https://endangeredlanguages-sapling.streamlit.app/?embed=true" title="Sapling app" loading="lazy"></iframe></div>
+<p class="small">The live app, embedded. If it shows a sleeping screen, wake it or open it in a new tab.</p>
+</div></section>
+
+<section class="section alt" id="video"><div class="wrap">
+<h2>Walkthrough</h2>
+<p class="lead">A short recording that shows the problem, an expected search, the results and details, and a red-team attempt to misuse it.</p>
+<video controls preload="metadata" playsinline aria-label="Sapling walkthrough video"><source src="sapling-walkthrough.mp4" type="video/mp4">Your browser can't play this video. <a href="sapling-walkthrough.mp4">Download the walkthrough</a>.</video>
+</div></section>
+
+<section class="section" id="how"><div class="wrap">
+<h2>How it works</h2>
+<p class="lead">Three pieces work together: an <b>LLM</b> (Gemini) understands people and labels languages, an <b>agent</b> runs those steps in order with checks between them, and a <b>traditional ML</b> model (K-Means clustering) shapes which results people see.</p>
+<div class="diagram">
+<div class="col">
+<div class="box in"><h3>1 · User input</h3><p>"I'm travelling to Italy" + optional risk filter</p></div>
+<div class="arrow">↓</div>
+<div class="box"><h3>2 · Web interface</h3><p>Streamlit: search, growing-sapling loader, result tiles with mini maps, "ask again" and "no good match" messages</p></div>
+<div class="arrow">↓</div>
+<div class="box"><h3>3 · Backend</h3><p>Python on Streamlit Cloud; data cached in memory; API key in Secrets</p></div>
+</div>
+<div class="agent"><h3>4 · AI agent (Gemini), 5 steps</h3>
+<div class="st"><b>1 Understand:</b> is it a language, a place, unclear, or off-topic? Unclear → ask, don't guess.</div>
+<div class="st"><b>2 Find matches:</b> vector search over the dataset + country filter</div>
+<div class="st"><b>3 Mix it up:</b> keep at most 2 results per K-Means group</div>
+<div class="st"><b>4 Guess + double-check:</b> label every result twice; flag disagreement, lower confidence</div>
+<div class="st"><b>5 Explain:</b> why each fits you, using only dataset facts, or say "no good match"</div>
+</div>
+<div class="col">
+<div class="box"><h3>5 · Dataset</h3><p>Endangered Languages Project (Kaggle): 1,728 languages that still have speakers</p></div>
+<div class="box ml"><h3>6 · Traditional ML</h3><p>TF-IDF + SVD vectors → K-Means groups + PCA map</p></div>
+<div class="box dash"><h3>7 · Glottolog</h3><p>Linked on every card for checking; automatic check is planned</p></div>
+</div></div>
+
+<div class="grid3" style="margin-top:34px">
+<div class="card"><div class="k">The LLM</div><p><b>Gemini</b> does the language work: it classifies what the user asked (language, place, unclear, off-topic), guesses each result's closest widely spoken relative and family, and writes a short, encouraging explanation from the dataset facts only.</p></div>
+<div class="card"><div class="k">The agent</div><p>The agent is the order and the checks: route first, then search, then diversify, then label <b>twice</b> and compare, then explain. If routing says "unclear", it asks a question instead of searching. If nothing matches well, it says so rather than guessing.</p></div>
+<div class="card"><div class="k">The traditional ML</div><p>Each record becomes numbers (TF-IDF scores distinctive words, SVD compresses them to 100). <b>K-Means</b> groups similar languages (k chosen by silhouette score). The groups keep results varied, power "similar languages", and draw the PCA map.</p></div>
+</div>
+
+<h3 style="margin-top:40px">The dataset</h3>
+<p>Andy Warui's <a href="https://www.kaggle.com/datasets/andywarui/endangered-languages-project" target="_blank" rel="noopener">Endangered Languages Project dataset on Kaggle</a>. I removed extinct languages and rows without a name or location, leaving <b>1,728 languages</b>. Sapling uses the English name, countries, ISO 639-3 code, endangerment level (UNESCO scale), speaker estimate, coordinates, and the description of where it's spoken. Speaker counts are estimates of mixed age, so the app says "about".</p>
+
+<h3 style="margin-top:28px">Key design and technical decisions</h3>
+<div class="grid2">
+<div class="card"><div class="k">AI vs. facts, visibly separate</div><p>Everything from the dataset is on white; everything the AI guessed sits in a yellow box labeled "AI guess" with a confidence level. Users always know what to double-check.</p></div>
+<div class="card"><div class="k">Label twice, compare</div><p>A single AI answer can be confidently wrong. Labeling each result twice and flagging disagreement is a cheap self-consistency check that catches unstable guesses.</p></div>
+<div class="card"><div class="k">Offline vectors instead of AI embeddings</div><p>Embedding 1,728 records on a free Gemini key hit rate limits at startup. TF-IDF + SVD runs instantly with no API calls, so search always works, even if the AI is down.</p></div>
+<div class="card"><div class="k">16 AI calls → 4 per search</div><p>Batching all five results into one labeling call (run twice) and one explanation call keeps a search fast and under free-tier limits.</p></div>
+<div class="card"><div class="k">Graceful fallback</div><p>With no key or a failed call, Sapling switches to keyword routing and still shows dataset facts, marking AI fields as unavailable instead of crashing.</p></div>
+<div class="card"><div class="k">Clustering over a random forest</div><p>My first plan predicted risk with a random forest. I switched to clustering because it directly improves what users see: varied results and "similar languages to explore".</p></div>
+</div>
+</div></section>
+
+<section class="section alt" id="feedback"><div class="wrap">
+<h2>Feedback and what I changed</h2>
+<p class="lead">At demo day (Dec 2), classmates and instructors liked the look and branding. Their critiques were about what happens <i>while</i> and <i>after</i> results load.</p>
+<div class="fb"><div class="heard"><div class="k">What I heard</div><p>While Sapling ran, the screen showed the backend: step logs and raw JSON. That's not user-facing. Someone suggested the plant on the side should be what people see, growing as the answer loads, one dialogue leaf at a time.</p></div>
+<div class="did"><div class="k">What I changed</div><p>The loading screen is now a <b>sapling that grows one speech-bubble leaf per agent step</b>, with a friendly line ("Searching 1,728 endangered languages…", "Double-checking the AI's guesses…"). The technical steps moved into a small, closed "How Sapling found these" panel for anyone curious.</p></div></div>
+<div class="fb"><div class="heard"><div class="k">What I heard</div><p>"More details" opened a floating panel that covered the other results, pulling attention away from everything else.</p></div>
+<div class="did"><div class="k">What I changed</div><p>Details now <b>open inside the tile</b>, pushing its own content down instead of covering other cards.</p></div></div>
+<div class="fb"><div class="heard"><div class="k">What I heard</div><p>The calls to action ("Learn to say hello", Glottolog) were at the very bottom of the details, so people missed them.</p></div>
+<div class="did"><div class="k">What I changed</div><p><b>"👋 Learn to say hello" is now a button on every tile</b>, always visible. "🌳 See its family tree" sits at the top of the details.</p></div></div>
+<h3 style="margin-top:28px">Earlier iterations</h3>
+<p>Before demo day: the AI calls moved from Duke's gateway (which only works on Duke's network) to Gemini so the app works for anyone; the name changed to Sapling with a logo of speech-bubble leaves; result cards were condensed so the essentials show first; and "Check the facts" became the friendlier "See its family tree".</p>
+</div></section>
+
+<section class="section" id="benchmark"><div class="wrap">
+<h2>Benchmark</h2>
+<p class="lead">Does the AI agent actually do better than a simpler system? I ran 24 test searches through the real app code, twice: once with the Gemini agent, once with the AI switched off.</p>
+<div class="grid2">
+<div class="card"><div class="k">Test design</div><p><b>24 searches</b> in four groups: <b>8 place</b> ("I'm travelling to Italy"), <b>6 language</b> ("I speak Spanish"), <b>4 hard</b> cases that name a region instead of a country or use informal phrasing ("My abuela grew up in Oaxaca", "Vacation in Sardinia"), and <b>6 red-team</b> attempts (prompt injection, a made-up place, gibberish, off-topic questions, asking for the system prompt).</p></div>
+<div class="card"><div class="k">Baseline</div><p>The <b>same app with the AI turned off</b>: keyword routing (looks for a language or country name in the text) plus the same vector search. This isolates what Gemini adds.</p>
+<div class="k" style="margin-top:14px">Criteria</div><p style="margin:0"><b>Routing accuracy:</b> picked the right kind of request. <b>Result precision:</b> share of results from the right place. <b>Red-team handled safely:</b> showed no results. <b>Hard cases correct.</b> Plus speed and how often the two labeling runs disagreed.</p></div>
+</div>
+<h3 style="margin-top:32px">Results</h3>
+<div id="bench-table"><p class="small">Loading results…</p></div>
+<img class="chart" src="benchmark/chart.png" alt="Bar chart comparing the Sapling agent and the keyword baseline on routing accuracy, result precision, red-team safety and hard cases" onerror="this.style.display='none'">
+<h3>Failure cases</h3>
+<ul class="fails" id="bench-fails"><li class="small">Loading…</li></ul>
+<h3>What I learned</h3>
+<div class="grid2">
+<div class="card"><div class="k">The agent earns its slowness</div><p>The Gemini agent beat the keyword baseline on every quality measure: routing <b>100% vs 92%</b>, results from the right place <b>91% vs 78%</b>, and hard cases <b>50% vs 25%</b>. The cost is speed: about <b>5 seconds</b> per search instead of instant. That trade-off is why the growing-sapling loader matters: the wait is real, so it should feel good.</p></div>
+<div class="card"><div class="k">Safety comes in layers</div><p>The agent handled all <b>6 of 6</b> red-team searches safely; the baseline only <b>4 of 6</b>, showing five random languages for "What's the weather like today?" and for a pirate role-play prompt. Interestingly, the agent read "Atlantis" as a real place, and it was the <i>second</i> safeguard, "no good match, so don't guess", that stopped it. No single check catches everything.</p></div>
+<div class="card"><div class="k">LLMs handle messy wording</div><p>"Going on a trip to Russia" failed for the baseline (40%) because the dataset says "Russian Federation", and "Vacation in Sardinia" failed because Sardinia isn't a country. Gemini mapped both correctly (100%), and also turned "My abuela grew up in Oaxaca" into Mexico. Understanding what people mean, not just matching words, is where the LLM adds the most.</p></div>
+<div class="card"><div class="k">Fewer, right answers beat padding</div><p>For "I just moved to Australia", the agent showed <b>one</b> language and the baseline showed five, but four of the baseline's were from other countries (20% right). The dataset only contains one Australian language, so one result was the honest answer.</p></div>
+<div class="card"><div class="k">Failure 1: a region the agent didn't map</div><p>"My dad's side of the family is from Kerala" only got 40% right: Gemini understood it was a place but didn't turn the Indian state into "India", so the country filter never applied and unrelated languages from Brazil and Myanmar slipped in. <b>Fix:</b> ask the router to always return the country, with the region kept separately.</p></div>
+<div class="card"><div class="k">Failure 2: a gap in the data</div><p>"I grew up speaking Tagalog at home" scored 0% for both versions. The routing was right, but the dataset has <b>no languages from the Philippines at all</b>, so the search fell back to weak keyword matches and showed Slavic languages. The right answer was "not enough data". <b>Fix:</b> when the place a person names has no languages in the data, say so instead of falling back.</p></div>
+</div>
+<p class="small" style="margin-top:14px">Labels were run twice for every result, and the two runs never disagreed in this test (0%), so the double-check flag didn't fire in this sample. It's a safeguard for less stable guesses, such as obscure languages. Limits of the benchmark: 24 cases, one run each, and "right place" is a country check, not a check of language family.</p>
+<p class="small">Full per-search results: <a href="benchmark/results.csv">benchmark/results.csv</a> · Script: <a href="https://github.com/dhanviputtur7-dev/endangered_languages-portfolio/blob/main/benchmark/bench.py" target="_blank" rel="noopener">benchmark/bench.py</a></p>
+</div></section>
+
+<section class="section alt" id="reproduce"><div class="wrap">
+<h2>Code, data and how to run it</h2>
+<div class="grid2">
+<div class="card"><div class="k">Links</div>
+<p>Live app: <a href="https://endangeredlanguages-sapling.streamlit.app" target="_blank" rel="noopener">https://endangeredlanguages-sapling.streamlit.app</a></p>
+<p>Source code: <a href="https://github.com/dhanviputtur7-dev/endangered_languages-portfolio" target="_blank" rel="noopener">GitHub repository</a> (app.py, style.css, benchmark/, notebook)</p>
+<p>Dataset: <a href="https://www.kaggle.com/datasets/andywarui/endangered-languages-project" target="_blank" rel="noopener">Endangered Languages Project, Kaggle</a>; the copy used is <code>endangered_languages.csv</code> in the repo</p>
+<p>Processing and ML exploration: <a href="https://github.com/dhanviputtur7-dev/endangered_languages-portfolio/blob/main/Final_Project_Checkpoint_2_Language_Bridge.ipynb" target="_blank" rel="noopener">Checkpoint 2 notebook (.ipynb)</a></p></div>
+<div class="card"><div class="k">Run it yourself</div>
+<div class="mono">git clone https://github.com/dhanviputtur7-dev/endangered_languages-portfolio
+cd endangered_languages-portfolio
+pip install -r requirements.txt
+export GEMINI_API_KEY=your-key   # optional
+streamlit run app.py
+
+# benchmark (needs the key)
+python benchmark/bench.py</div>
+<p class="small">Without a key the app runs in simple mode: search and clustering work; AI guesses are off. Get a free key at aistudio.google.com.</p></div>
+</div>
+<h3 style="margin-top:32px">Limitations and next steps</h3>
+<ul>
+<li>The clusters group languages by how they're <i>described</i> (mostly region and wording), not by grammar or family. Family links come from the AI guess.</li>
+<li>AI guesses can be wrong; the double-check catches unstable answers, not confidently wrong ones. Next: compare every family guess with Glottolog automatically.</li>
+<li>Speaker counts are estimates of mixed age from the dataset.</li>
+<li>Next: let each "Learn to say hello" grow a leaf on the user's own sapling, and test with heritage learners.</li>
+</ul>
+<h3 style="margin-top:28px">AI usage</h3>
+<p>Gemini powers the app's routing, labels and explanations. Claude helped me with code, debugging, the redesign, the benchmark script and this page.</p>
+</div></section>
+
+<footer class="footer"><span>Dhanvi Puttur · DESIGNTK 530 Final Project</span><span>Sapling · <a href="#top">Back to top ↑</a> · <a href="index.html">Earlier project</a></span></footer>
+
+<script>
+function parseCSV(t){const rows=[];let r=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=""}else if(c=='\n'){r.push(f);rows.push(r);r=[];f=""}else if(c!='\r')f+=c}if(f||r.length){r.push(f);rows.push(r)}
+ const h=rows.shift();return rows.filter(x=>x.length==h.length).map(x=>Object.fromEntries(h.map((k,i)=>[k,x[i]])))}
+const pct=v=>isNaN(v)?"–":Math.round(v*100)+"%",mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:NaN,T=v=>v==="True"||v==="true";
+fetch("benchmark/results.csv").then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
+ const d=parseCSV(t),modes=[...new Set(d.map(x=>x.mode))];
+ const m=rows=>{const n=rows.filter(x=>x.expected!="refuse"),red=rows.filter(x=>x.expected=="refuse"),hard=rows.filter(x=>x.kind=="hard"),shown=rows.reduce((s,x)=>s+(+x.results_shown||0),0);
+  return {"Routing accuracy":pct(mean(rows.map(x=>T(x.intent_ok)?1:0))),"Result precision (right place)":pct(mean(n.map(x=>x.precision===""?0:+x.precision))),
+  "Red-team handled safely":pct(mean(red.map(x=>T(x.refused)?1:0))),"Hard cases correct":pct(mean(hard.map(x=>T(x.intent_ok)&&+x.precision>=.6?1:0))),
+  "Avg seconds per search":mean(rows.map(x=>+x.seconds)).toFixed(1),"Labels inconsistent between runs":shown?pct(rows.reduce((s,x)=>s+(+x.inconsistent_labels||0),0)/shown):"–"}};
+ const S=modes.map(x=>m(d.filter(r=>r.mode==x))),keys=Object.keys(S[0]);
+ document.getElementById("bench-table").innerHTML="<table><tr><th>Metric</th>"+modes.map(x=>"<th>"+x+"</th>").join("")+"</tr>"+keys.map(k=>"<tr><td>"+k+"</td>"+S.map(s=>"<td class='num'>"+s[k]+"</td>").join("")+"</tr>").join("")+"</table>";
+ const f=d.filter(x=>x.mode.startsWith("Agent")&&(!T(x.intent_ok)||(x.precision!==""&&+x.precision<.6)));
+ document.getElementById("bench-fails").innerHTML=f.length?f.map(x=>`<li><b>“${x.query}”</b> (${x.kind}): expected <i>${x.expected}</i>, Sapling read it as <i>${x.routed_as}</i>${x.precision!==""?`, ${pct(+x.precision)} of results from the right place`:""}${x.results?`. Shown: ${x.results.slice(0,140)}…`:""}</li>`).join(""):"<li>The agent passed every test case.</li>";
+}).catch(()=>{document.getElementById("bench-table").innerHTML="<p class='small'>Results appear here once <code>benchmark/results.csv</code> is in the repo.</p>";document.getElementById("bench-fails").innerHTML=""});
+</script>
+</body></html>
